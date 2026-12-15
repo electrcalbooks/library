@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Book Collection Form</title>
+
+<style>
+body {
+  font-family: Arial, sans-serif;
+  background: #eef1f8;
+  padding: 25px 15px;
+}
+
+.container {
+  max-width: 450px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  box-shadow: 0 5px 20px #0002;
+}
+
+h1 {
+  text-align: center;
+  color: #4936a5;
+}
+
+p {
+  text-align: center;
+  color: #777;
+}
+
+label {
+  display: block;
+  margin-top: 20px;
+  font-weight: bold;
+}
+
+input, select {
+  width: 100%;
+  padding: 13px;
+  margin-top: 8px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  box-sizing: border-box;
+  font-size: 15px;
+}
+
+button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 25px;
+  background: #5944b5;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+#message {
+  margin-top: 15px;
+  font-weight: bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Book Collection</h1>
+<p>Share a book you love!</p>
+
+<form id="bookForm">
+
+<label>Book Title</label>
+<input name="title" type="text"
+placeholder="Enter book title" required>
+
+<label>Author's Name</label>
+<input name="author" type="text"
+placeholder="Enter author's name" required>
+
+<label>Book Genre</label>
+<select name="genre" required>
+<option value="">Select a genre</option>
+<option>Fantasy</option>
+<option>Mystery</option>
+<option>Romance</option>
+<option>Adventure</option>
+<option>Horror</option>
+<option>Science Fiction</option>
+<option>Comedy</option>
+<option>Biography</option>
+<option>Other</option>
+</select>
+
+<button type="submit" id="btn">
+Submit Book
+</button>
+
+<p id="message"></p>
+
+</form>
+</div>
+
+<script>
+const form = document.getElementById("bookForm");
+const btn = document.getElementById("btn");
+const message = document.getElementById("message");
+
+form.addEventListener("submit", function(e) {
+  e.preventDefault();
+
+  const data = Object.fromEntries(
+    new FormData(form).entries()
+  );
+
+  btn.disabled = true;
+  btn.textContent = "Submitting...";
+
+  google.script.run
+    .withSuccessHandler(function(response) {
+      message.style.color = "green";
+      message.textContent = response;
+      form.reset();
+      btn.disabled = false;
+      btn.textContent = "Submit Book";
+    })
+    .withFailureHandler(function(error) {
+      message.style.color = "red";
+      message.textContent = error.message;
+      btn.disabled = false;
+      btn.textContent = "Submit Book";
+    })
+    .submitReview(data);
+});
+</script>
+
+</body>
+</html>
