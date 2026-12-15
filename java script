@@ -1,0 +1,21 @@
+function doGet() {
+  return HtmlService.createHtmlOutputFromFile('Index');
+}
+
+function submitReview(data) {
+  if (!data.title || !data.author) {
+    throw new Error('Please fill in all fields.');
+  }
+
+  const sheet = SpreadsheetApp
+    .getActiveSpreadsheet()
+    .getSheetByName('Book Reviews');
+
+  sheet.appendRow([
+    new Date(),
+    data.title,
+    data.author
+  ]);
+
+  return 'Book submitted successfully! 🎉';
+}
